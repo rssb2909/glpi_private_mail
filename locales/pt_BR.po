@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GLPI Private Mail 1.0.0\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%s: %s"
+msgstr "%s: %s"
+
+msgid "A classe de envio de e-mail do GLPI não está disponível."
+msgstr "A classe de envio de e-mail do GLPI não está disponível."
+
+msgid "A mensagem não pode estar vazia."
+msgstr "A mensagem não pode estar vazia."
+
+msgid "Administrar o plugin E-mail privado"
+msgstr "Administrar o plugin E-mail privado"
+
+msgid "Assunto"
+msgstr "Assunto"
+
+msgid "Atalhos"
+msgstr "Atalhos"
+
+msgid "Cc"
+msgstr "Cc"
+
+msgid "Cc:"
+msgstr "Cc:"
+
+msgid "Cco"
+msgstr "Cco"
+
+msgid "Cco:"
+msgstr "Cco:"
+
+msgid "Complemento opcional do assunto"
+msgstr "Complemento opcional do assunto"
+
+msgid "Configuração de e-mail do GLPI"
+msgstr "Configuração de e-mail do GLPI"
+
+msgid "Configuração de envio"
+msgstr "Configuração de envio"
+
+msgid "Confirma o envio deste e-mail privado? A mensagem não será registrada no ticket."
+msgstr "Confirma o envio deste e-mail privado? A mensagem não será registrada no ticket."
+
+msgid "Cópia oculta. Máximo de %d destinatários."
+msgstr "Cópia oculta. Máximo de %d destinatários."
+
+msgid "Cópia visível. Máximo de %d destinatários."
+msgstr "Cópia visível. Máximo de %d destinatários."
+
+msgid "Dados inválidos"
+msgstr "Dados inválidos"
+
+msgid "Data e hora"
+msgstr "Data e hora"
+
+msgid "Desconhecido"
+msgstr "Desconhecido"
+
+msgid "Destinatários"
+msgstr "Destinatários"
+
+msgid "Direito"
+msgstr "Direito"
+
+msgid "E-mail privado"
+msgstr "E-mail privado"
+
+msgid "E-mail privado enviado com sucesso."
+msgstr "E-mail privado enviado com sucesso."
+
+msgid "Enviado por"
+msgstr "Enviado por"
+
+msgid "Enviar e-mail privado"
+msgstr "Enviar e-mail privado"
+
+msgid "Este e-mail é enviado diretamente pelo servidor de e-mail do GLPI e não é registrado como acompanhamento do ticket nem notifica o solicitante."
+msgstr "Este e-mail é enviado diretamente pelo servidor de e-mail do GLPI e não é registrado como acompanhamento do ticket nem notifica o solicitante."
+
+msgid "Este plugin requer o GLPI 12.0.0 ou superior."
+msgstr "Este plugin requer o GLPI 12.0.0 ou superior."
+
+msgid "Este plugin requer o PHP 8.3 ou superior."
+msgstr "Este plugin requer o PHP 8.3 ou superior."
+
+msgid "Falha"
+msgstr "Falha"
+
+msgid "Falha ao enviar o e-mail. Verifique a configuração de SMTP do GLPI."
+msgstr "Falha ao enviar o e-mail. Verifique a configuração de SMTP do GLPI."
+
+msgid "Falha ao inicializar o envio"
+msgstr "Falha ao inicializar o envio"
+
+msgid "Falha ao registrar a auditoria"
+msgstr "Falha ao registrar a auditoria"
+
+msgid "Falha de SMTP"
+msgstr "Falha de SMTP"
+
+msgid "Falha desconhecida"
+msgstr "Falha desconhecida"
+
+msgid "Histórico de e-mail privado"
+msgstr "Histórico de e-mail privado"
+
+msgid "Histórico de envios"
+msgstr "Histórico de envios"
+
+msgid "Históricos de e-mail privado"
+msgstr "Históricos de e-mail privado"
+
+msgid "Informe ao menos um destinatário no campo \"Para\"."
+msgstr "Informe ao menos um destinatário no campo \"Para\"."
+
+msgid "Mensagem"
+msgstr "Mensagem"
+
+msgid "Mensagem confidencial"
+msgstr "Mensagem confidencial"
+
+msgid "Modo de envio"
+msgstr "Modo de envio"
+
+msgid "Nenhum e-mail privado foi enviado por este ticket."
+msgstr "Nenhum e-mail privado foi enviado por este ticket."
+
+msgid "Notificações do GLPI"
+msgstr "Notificações do GLPI"
+
+msgid "Não foi possível inicializar o envio de e-mail. Verifique a configuração de SMTP do GLPI."
+msgstr "Não foi possível inicializar o envio de e-mail. Verifique a configuração de SMTP do GLPI."
+
+msgid "Não foi possível registrar a auditoria; o e-mail não foi enviado."
+msgstr "Não foi possível registrar a auditoria; o e-mail não foi enviado."
+
+msgid "Não se aplica ou não configurado"
+msgstr "Não se aplica ou não configurado"
+
+msgid "O conteúdo é enviado somente por e-mail e não é armazenado pelo plugin."
+msgstr "O conteúdo é enviado somente por e-mail e não é armazenado pelo plugin."
+
+msgid "O envio privado não depende das notificações do GLPI e não cria registros na fila de notificações."
+msgstr "O envio privado não depende das notificações do GLPI e não cria registros na fila de notificações."
+
+msgid "O histórico registra apenas metadados. O assunto e o conteúdo das mensagens nunca são armazenados."
+msgstr "O histórico registra apenas metadados. O assunto e o conteúdo das mensagens nunca são armazenados."
+
+msgid "O plugin utiliza diretamente a configuração de e-mail do GLPI. Nenhuma configuração própria é armazenada e nenhuma senha é exibida nesta página."
+msgstr "O plugin utiliza diretamente a configuração de e-mail do GLPI. Nenhuma configuração própria é armazenada e nenhuma senha é exibida nesta página."
+
+msgid "O prefixo [GLPI #%d] é sempre incluído no assunto."
+msgstr "O prefixo [GLPI #%d] é sempre incluído no assunto."
+
+msgid "O remetente configurado no GLPI é inválido ou não foi definido."
+msgstr "O remetente configurado no GLPI é inválido ou não foi definido."
+
+msgid "Os direitos são concedidos manualmente na aba \"E-mail privado\" de cada perfil."
+msgstr "Os direitos são concedidos manualmente na aba \"E-mail privado\" de cada perfil."
+
+msgid "PHP mail nativo"
+msgstr "PHP mail nativo"
+
+msgid "Para"
+msgstr "Para"
+
+msgid "Para:"
+msgstr "Para:"
+
+msgid "Pendente"
+msgstr "Pendente"
+
+msgid "Perfis e permissões"
+msgstr "Perfis e permissões"
+
+msgid "Permitido"
+msgstr "Permitido"
+
+msgid "Plugin"
+msgstr "Plugin"
+
+msgid "Plugins"
+msgstr "Plugins"
+
+msgid "Página somente para diagnóstico"
+msgstr "Página somente para diagnóstico"
+
+msgid "Remetente global"
+msgstr "Remetente global"
+
+msgid "Remetente inválido"
+msgstr "Remetente inválido"
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP + OAuth"
+msgstr "SMTP + OAuth"
+
+msgid "SMTP + SSL"
+msgstr "SMTP + SSL"
+
+msgid "SMTP + TLS"
+msgstr "SMTP + TLS"
+
+msgid "Separe os endereços por vírgula ou ponto e vírgula. Máximo de %d destinatários por campo."
+msgstr "Separe os endereços por vírgula ou ponto e vírgula. Máximo de %d destinatários por campo."
+
+msgid "Servidor SMTP"
+msgstr "Servidor SMTP"
+
+msgid "Seus direitos neste plugin"
+msgstr "Seus direitos neste plugin"
+
+msgid "Situação"
+msgstr "Situação"
+
+msgid "Sucesso"
+msgstr "Sucesso"
+
+msgid "Ticket inválido."
+msgstr "Ticket inválido."
+
+msgid "Usuário desconhecido"
+msgstr "Usuário desconhecido"
+
+msgid "Usuário removido"
+msgstr "Usuário removido"
+
+msgid "Versões"
+msgstr "Versões"
+
+msgid "Visualizar a aba \"E-mail privado\""
+msgstr "Visualizar a aba \"E-mail privado\""
+
+msgid "Visualizar a auditoria de e-mails privados"
+msgstr "Visualizar a auditoria de e-mails privados"
+
+msgid "Você não tem permissão para administrar este plugin."
+msgstr "Você não tem permissão para administrar este plugin."
+
+msgid "Você não tem permissão para enviar e-mails privados neste ticket."
+msgstr "Você não tem permissão para enviar e-mails privados neste ticket."
+
+msgid "desabilitadas"
+msgstr "desabilitadas"
+
+msgid "endereço inválido: %s."
+msgstr "endereço inválido: %s."
+
+msgid "habilitadas"
+msgstr "habilitadas"
+
+msgid "informe apenas endereços de e-mail, sem nomes ou sinais de menor/maior."
+msgstr "informe apenas endereços de e-mail, sem nomes ou sinais de menor/maior."
+
+msgid "informe no máximo %d destinatários por campo."
+msgstr "informe no máximo %d destinatários por campo."
+
+msgid "inválido"
+msgstr "inválido"
+
+msgid "não configurado"
+msgstr "não configurado"
+
+msgid "não permitido"
+msgstr "não permitido"
+
+msgid "obrigatório"
+msgstr "obrigatório"
+
+msgid "os endereços contêm caracteres inválidos."
+msgstr "os endereços contêm caracteres inválidos."
+
+msgid "permitido"
+msgstr "permitido"
+
+msgid "válido"
+msgstr "válido"
+

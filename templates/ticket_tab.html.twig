@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI Private Mail plugin
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 Rennan Brito
+ # @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.html
+ # -------------------------------------------------------------------------
+ #}
+
+<div class="privatemail-tab">
+   <div class="alert alert-info d-flex align-items-start gap-2" role="alert">
+      <i class="ti ti-lock fs-3" aria-hidden="true"></i>
+      <div>
+         <strong>{{ __('Mensagem confidencial', 'privatemail') }}</strong><br>
+         {{ __('Este e-mail é enviado diretamente pelo servidor de e-mail do GLPI e não é registrado como acompanhamento do ticket nem notifica o solicitante.', 'privatemail') }}
+      </div>
+   </div>
+
+   {% if can_send %}
+      {% include '@privatemail/mail_form.html.twig' %}
+   {% else %}
+      <div class="alert alert-warning" role="alert">
+         {{ __('Você não tem permissão para enviar e-mails privados neste ticket.', 'privatemail') }}
+      </div>
+   {% endif %}
+
+   {% if can_audit %}
+      {% include '@privatemail/audit_list.html.twig' %}
+   {% endif %}
+</div>

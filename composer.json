@@ -1,0 +1,34 @@
+{
+    "name": "rennanbrito/glpi-privatemail",
+    "description": "GLPI plugin that adds a private email tab to tickets, sending messages directly through the GLPI SMTP configuration and keeping an audit trail of metadata only.",
+    "type": "library",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Rennan Brito"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Privatemail\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GlpiPlugin\\Privatemail\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "i18n": "python3 tools/compile-mo.py locales/pt_BR.po locales/pt_BR.mo"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

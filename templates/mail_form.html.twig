@@ -1,0 +1,93 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI Private Mail plugin
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 Rennan Brito
+ # @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.html
+ # -------------------------------------------------------------------------
+ #}
+
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<form method="post"
+      action="{{ form_action }}"
+      class="privatemail-form"
+      data-privatemail-form
+      data-confirm-message="{{ __('Confirma o envio deste e-mail privado? A mensagem não será registrada no ticket.', 'privatemail') }}">
+
+   <input type="hidden" name="tickets_id" value="{{ ticket_id }}">
+
+   <div class="row mb-3">
+      <label class="col-form-label col-12 col-sm-4" for="privatemail-subject-suffix">
+         {{ __('Assunto', 'privatemail') }}
+         <span class="text-muted">({{ __('obrigatório', 'privatemail') }})</span>
+      </label>
+      <div class="col-12 col-sm-8">
+         <div class="input-group">
+            <span class="input-group-text">[GLPI #{{ ticket_id }}]</span>
+            <input type="text"
+                   class="form-control"
+                   id="privatemail-subject-suffix"
+                   name="subject_suffix"
+                   maxlength="{{ max_subject_suffix }}"
+                   autocomplete="off"
+                   placeholder="{{ __('Complemento opcional do assunto', 'privatemail') }}">
+         </div>
+         <div class="form-text">
+            {{ __('O prefixo [GLPI #%d] é sempre incluído no assunto.', 'privatemail')|format(ticket_id) }}
+         </div>
+      </div>
+   </div>
+
+   {{ fields.textField(
+      'recipients_to',
+      '',
+      __('Para', 'privatemail'),
+      {
+         'required': true,
+         'additional_attributes': {'autocomplete': 'off'},
+         'helper': __('Separe os endereços por vírgula ou ponto e vírgula. Máximo de %d destinatários por campo.', 'privatemail')|format(max_recipients)
+      }
+   ) }}
+
+   {{ fields.textField(
+      'recipients_cc',
+      '',
+      __('Cc', 'privatemail'),
+      {
+         'additional_attributes': {'autocomplete': 'off'},
+         'helper': __('Cópia visível. Máximo de %d destinatários.', 'privatemail')|format(max_recipients)
+      }
+   ) }}
+
+   {{ fields.textField(
+      'recipients_bcc',
+      '',
+      __('Cco', 'privatemail'),
+      {
+         'additional_attributes': {'autocomplete': 'off'},
+         'helper': __('Cópia oculta. Máximo de %d destinatários.', 'privatemail')|format(max_recipients)
+      }
+   ) }}
+
+   {{ fields.textareaField(
+      'body',
+      '',
+      __('Mensagem', 'privatemail'),
+      {
+         'enable_richtext': true,
+         'enable_images': false,
+         'enable_fileupload': false,
+         'rows': 10,
+         'required': true,
+         'helper': __('O conteúdo é enviado somente por e-mail e não é armazenado pelo plugin.', 'privatemail')
+      }
+   ) }}
+
+   <div class="center mt-3">
+      <button type="submit" class="btn btn-primary" data-privatemail-submit>
+         <i class="ti ti-send me-1" aria-hidden="true"></i>
+         {{ __('Enviar e-mail privado', 'privatemail') }}
+      </button>
+   </div>
+</form>

@@ -1,0 +1,29 @@
+/**
+ * -------------------------------------------------------------------------
+ * GLPI Private Mail plugin
+ * -------------------------------------------------------------------------
+ * @copyright Copyright (C) 2026 Rennan Brito
+ * @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.html
+ * -------------------------------------------------------------------------
+ */
+
+.privatemail-tab .alert {
+   border-left-width: 4px;
+}
+
+.privatemail-tab .privatemail-form {
+   margin-bottom: 1.5rem;
+}
+
+.privatemail-audit .privatemail-recipients {
+   max-width: 32rem;
+   overflow-wrap: anywhere;
+}
+
+.privatemail-config .card-title {
+   font-size: 1.05rem;
+}
+
+.privatemail-config th[scope="row"] {
+   font-weight: 500;
+}

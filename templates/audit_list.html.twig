@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI Private Mail plugin
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 Rennan Brito
+ # @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.html
+ # -------------------------------------------------------------------------
+ #}
+
+<div class="privatemail-audit mt-4">
+   <h3 class="card-subtitle fs-4 mb-2">
+      <i class="ti ti-history me-1" aria-hidden="true"></i>
+      {{ __('Histórico de envios', 'privatemail') }}
+   </h3>
+
+   {% if audits is empty %}
+      <div class="alert alert-secondary" role="alert">
+         {{ __('Nenhum e-mail privado foi enviado por este ticket.', 'privatemail') }}
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-sm table-striped align-middle">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Data e hora', 'privatemail') }}</th>
+                  <th scope="col">{{ __('Enviado por', 'privatemail') }}</th>
+                  <th scope="col">{{ __('Destinatários', 'privatemail') }}</th>
+                  <th scope="col">{{ __('Situação', 'privatemail') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for audit in audits %}
+                  {% set badge = audit.result == 'success' ? 'success' : (audit.result == 'failure' ? 'danger' : 'warning') %}
+                  <tr>
+                     <td class="text-nowrap">{{ audit.date_sent }}</td>
+                     <td>{{ audit.user_name }}</td>
+                     <td class="privatemail-recipients">
+                        {% if audit.recipients.to is not empty %}
+                           <div><span class="text-muted">{{ __('Para:', 'privatemail') }}</span> {{ audit.recipients.to|join(', ') }}</div>
+                        {% endif %}
+                        {% if audit.recipients.cc is not empty %}
+                           <div><span class="text-muted">{{ __('Cc:', 'privatemail') }}</span> {{ audit.recipients.cc|join(', ') }}</div>
+                        {% endif %}
+                        {% if audit.recipients.bcc is not empty %}
+                           <div><span class="text-muted">{{ __('Cco:', 'privatemail') }}</span> {{ audit.recipients.bcc|join(', ') }}</div>
+                        {% endif %}
+                     </td>
+                     <td>
+                        <span class="badge text-bg-{{ badge }}">{{ audit.result_label }}</span>
+                        {% if audit.error_label is not empty %}
+                           <div class="small text-danger mt-1">{{ audit.error_label }}</div>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      <p class="form-text mb-0">
+         {{ __('O histórico registra apenas metadados. O assunto e o conteúdo das mensagens nunca são armazenados.', 'privatemail') }}
+      </p>
+   {% endif %}
+</div>

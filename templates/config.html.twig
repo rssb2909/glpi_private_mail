@@ -1,0 +1,153 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI Private Mail plugin
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 Rennan Brito
+ # @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.html
+ # -------------------------------------------------------------------------
+ #}
+
+<div class="privatemail-config">
+   <div class="alert alert-info d-flex align-items-start gap-2" role="alert">
+      <i class="ti ti-info-circle fs-3" aria-hidden="true"></i>
+      <div>
+         <strong>{{ __('Página somente para diagnóstico', 'privatemail') }}</strong><br>
+         {{ __('O plugin utiliza diretamente a configuração de e-mail do GLPI. Nenhuma configuração própria é armazenada e nenhuma senha é exibida nesta página.', 'privatemail') }}
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-mail me-1" aria-hidden="true"></i>
+            {{ __('Configuração de envio', 'privatemail') }}
+         </h3>
+      </div>
+      <div class="card-body">
+         <table class="table table-sm mb-0">
+            <tbody>
+               <tr>
+                  <th scope="row" class="w-50">{{ __('Modo de envio', 'privatemail') }}</th>
+                  <td>{{ diagnostics.smtp_mode_label }}</td>
+               </tr>
+               <tr>
+                  <th scope="row">{{ __('Servidor SMTP', 'privatemail') }}</th>
+                  <td>
+                     {% if diagnostics.smtp_host is not empty %}
+                        {{ diagnostics.smtp_host }}{% if diagnostics.smtp_port > 0 %}:{{ diagnostics.smtp_port }}{% endif %}
+                     {% else %}
+                        <span class="text-muted">{{ __('Não se aplica ou não configurado', 'privatemail') }}</span>
+                     {% endif %}
+                  </td>
+               </tr>
+               <tr>
+                  <th scope="row">{{ __('Remetente global', 'privatemail') }}</th>
+                  <td>
+                     {% if diagnostics.sender_email is not empty %}
+                        {{ diagnostics.sender_name ? diagnostics.sender_name ~ ' <' ~ diagnostics.sender_email ~ '>' : diagnostics.sender_email }}
+                        {% if diagnostics.sender_valid %}
+                           <span class="badge text-bg-success ms-1">{{ __('válido', 'privatemail') }}</span>
+                        {% else %}
+                           <span class="badge text-bg-danger ms-1">{{ __('inválido', 'privatemail') }}</span>
+                        {% endif %}
+                     {% else %}
+                        <span class="badge text-bg-danger">{{ __('não configurado', 'privatemail') }}</span>
+                     {% endif %}
+                  </td>
+               </tr>
+               <tr>
+                  <th scope="row">{{ __('Notificações do GLPI', 'privatemail') }}</th>
+                  <td>
+                     {% if diagnostics.notification_enabled %}
+                        <span class="badge text-bg-success">{{ __('habilitadas', 'privatemail') }}</span>
+                     {% else %}
+                        <span class="badge text-bg-secondary">{{ __('desabilitadas', 'privatemail') }}</span>
+                     {% endif %}
+                     <div class="form-text mb-0">
+                        {{ __('O envio privado não depende das notificações do GLPI e não cria registros na fila de notificações.', 'privatemail') }}
+                     </div>
+                  </td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-key me-1" aria-hidden="true"></i>
+            {{ __('Seus direitos neste plugin', 'privatemail') }}
+         </h3>
+      </div>
+      <div class="card-body">
+         <table class="table table-sm mb-0">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Direito', 'privatemail') }}</th>
+                  <th scope="col">{{ __('Situação', 'privatemail') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for right in diagnostics.rights %}
+                  <tr>
+                     <td>{{ right.label }}</td>
+                     <td>
+                        {% if right.granted %}
+                           <span class="badge text-bg-success">{{ __('permitido', 'privatemail') }}</span>
+                        {% else %}
+                           <span class="badge text-bg-secondary">{{ __('não permitido', 'privatemail') }}</span>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+         <div class="form-text mt-2">
+            {{ __('Os direitos são concedidos manualmente na aba "E-mail privado" de cada perfil.', 'privatemail') }}
+         </div>
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-settings me-1" aria-hidden="true"></i>
+            {{ __('Atalhos', 'privatemail') }}
+         </h3>
+      </div>
+      <div class="card-body d-flex flex-wrap gap-2">
+         <a class="btn btn-outline-primary" href="{{ diagnostics.links.mail_settings }}">
+            <i class="ti ti-mail-cog me-1" aria-hidden="true"></i>
+            {{ __('Configuração de e-mail do GLPI', 'privatemail') }}
+         </a>
+         <a class="btn btn-outline-primary" href="{{ diagnostics.links.profiles }}">
+            <i class="ti ti-users me-1" aria-hidden="true"></i>
+            {{ __('Perfis e permissões', 'privatemail') }}
+         </a>
+         <a class="btn btn-outline-primary" href="{{ diagnostics.links.plugins }}">
+            <i class="ti ti-puzzle me-1" aria-hidden="true"></i>
+            {{ __('Plugins', 'privatemail') }}
+         </a>
+      </div>
+   </div>
+
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-versions me-1" aria-hidden="true"></i>
+            {{ __('Versões', 'privatemail') }}
+         </h3>
+      </div>
+      <div class="card-body">
+         <dl class="row mb-0">
+            <dt class="col-sm-4">{{ __('Plugin', 'privatemail') }}</dt>
+            <dd class="col-sm-8">{{ diagnostics.plugin_version }}</dd>
+            <dt class="col-sm-4">GLPI</dt>
+            <dd class="col-sm-8">{{ diagnostics.glpi_version }}</dd>
+            <dt class="col-sm-4">PHP</dt>
+            <dd class="col-sm-8">{{ diagnostics.php_version }}</dd>
+         </dl>
+      </div>
+   </div>
+</div>

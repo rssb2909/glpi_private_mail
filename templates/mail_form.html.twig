@@ -17,77 +17,99 @@
 
    <input type="hidden" name="tickets_id" value="{{ ticket_id }}">
 
-   <div class="row mb-3">
-      <label class="col-form-label col-12 col-sm-4" for="privatemail-subject-suffix">
-         {{ __('Assunto', 'privatemail') }}
-         <span class="text-muted">({{ __('obrigatório', 'privatemail') }})</span>
-      </label>
-      <div class="col-12 col-sm-8">
-         <div class="input-group">
-            <span class="input-group-text">[GLPI #{{ ticket_id }}]</span>
-            <input type="text"
-                   class="form-control"
-                   id="privatemail-subject-suffix"
-                   name="subject_suffix"
-                   maxlength="{{ max_subject_suffix }}"
-                   autocomplete="off"
-                   placeholder="{{ __('Complemento opcional do assunto', 'privatemail') }}">
-         </div>
-         <div class="form-text">
-            {{ __('O prefixo [GLPI #%d] é sempre incluído no assunto.', 'privatemail')|format(ticket_id) }}
+   <div class="row">
+
+      {# Recipient/subject fields: stacked in a single column, in this order #}
+      <div class="col-12 col-lg-6">
+         <div class="row">
+
+            {# Subject: built on the native field wrapper so it aligns with the other fields #}
+            {% set subject_field %}
+               <div class="input-group">
+                  <span class="input-group-text" id="privatemail-subject-prefix">[GLPI #{{ ticket_id }}]</span>
+                  <input type="text"
+                         class="form-control"
+                         id="privatemail-subject-suffix"
+                         name="subject_suffix"
+                         maxlength="{{ max_subject_suffix }}"
+                         autocomplete="off"
+                         aria-describedby="privatemail-subject-prefix"
+                         placeholder="{{ __('Complemento opcional do assunto', 'privatemail') }}">
+               </div>
+               <div class="form-text">
+                  {{ __('O prefixo [GLPI #%d] é sempre incluído no assunto.', 'privatemail')|format(ticket_id) }}
+               </div>
+            {% endset %}
+
+            {{ fields.field('subject_suffix', subject_field, __('Assunto', 'privatemail'), {
+               'id': 'privatemail-subject-suffix',
+               'full_width': true,
+               'is_horizontal': false,
+            }) }}
+
+            {{ fields.textField(
+               'recipients_to',
+               '',
+               __('Para', 'privatemail'),
+               {
+                  'full_width': true,
+                  'is_horizontal': false,
+                  'required': true,
+                  'additional_attributes': {'autocomplete': 'off'},
+                  'helper': __('Separe os endereços por vírgula ou ponto e vírgula. Máximo de %d destinatários por campo.', 'privatemail')|format(max_recipients)
+               }
+            ) }}
+
+            {{ fields.textField(
+               'recipients_cc',
+               '',
+               __('Cc', 'privatemail'),
+               {
+                  'full_width': true,
+                  'is_horizontal': false,
+                  'additional_attributes': {'autocomplete': 'off'},
+                  'helper': __('Cópia visível. Máximo de %d destinatários.', 'privatemail')|format(max_recipients)
+               }
+            ) }}
+
+            {{ fields.textField(
+               'recipients_bcc',
+               '',
+               __('Cco', 'privatemail'),
+               {
+                  'full_width': true,
+                  'is_horizontal': false,
+                  'additional_attributes': {'autocomplete': 'off'},
+                  'helper': __('Cópia oculta. Máximo de %d destinatários.', 'privatemail')|format(max_recipients)
+               }
+            ) }}
+
          </div>
       </div>
-   </div>
 
-   {{ fields.textField(
-      'recipients_to',
-      '',
-      __('Para', 'privatemail'),
-      {
-         'required': true,
-         'additional_attributes': {'autocomplete': 'off'},
-         'helper': __('Separe os endereços por vírgula ou ponto e vírgula. Máximo de %d destinatários por campo.', 'privatemail')|format(max_recipients)
-      }
-   ) }}
+      {{ fields.textareaField(
+         'body',
+         '',
+         __('Mensagem', 'privatemail'),
+         {
+            'full_width': true,
+            'is_horizontal': false,
+            'enable_richtext': true,
+            'enable_images': false,
+            'enable_fileupload': false,
+            'rows': 12,
+            'required': true,
+            'add_field_class': 'privatemail-body',
+            'helper': __('O conteúdo é enviado somente por e-mail e não é armazenado pelo plugin.', 'privatemail')
+         }
+      ) }}
 
-   {{ fields.textField(
-      'recipients_cc',
-      '',
-      __('Cc', 'privatemail'),
-      {
-         'additional_attributes': {'autocomplete': 'off'},
-         'helper': __('Cópia visível. Máximo de %d destinatários.', 'privatemail')|format(max_recipients)
-      }
-   ) }}
+      <div class="col-12 d-flex justify-content-end mt-3">
+         <button type="submit" class="btn btn-primary" data-privatemail-submit>
+            <i class="ti ti-send me-1" aria-hidden="true"></i>
+            {{ __('Enviar e-mail privado', 'privatemail') }}
+         </button>
+      </div>
 
-   {{ fields.textField(
-      'recipients_bcc',
-      '',
-      __('Cco', 'privatemail'),
-      {
-         'additional_attributes': {'autocomplete': 'off'},
-         'helper': __('Cópia oculta. Máximo de %d destinatários.', 'privatemail')|format(max_recipients)
-      }
-   ) }}
-
-   {{ fields.textareaField(
-      'body',
-      '',
-      __('Mensagem', 'privatemail'),
-      {
-         'enable_richtext': true,
-         'enable_images': false,
-         'enable_fileupload': false,
-         'rows': 10,
-         'required': true,
-         'helper': __('O conteúdo é enviado somente por e-mail e não é armazenado pelo plugin.', 'privatemail')
-      }
-   ) }}
-
-   <div class="center mt-3">
-      <button type="submit" class="btn btn-primary" data-privatemail-submit>
-         <i class="ti ti-send me-1" aria-hidden="true"></i>
-         {{ __('Enviar e-mail privado', 'privatemail') }}
-      </button>
    </div>
 </form>

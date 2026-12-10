@@ -15,8 +15,19 @@
    margin-bottom: 1.5rem;
 }
 
-.privatemail-audit .privatemail-recipients {
-   max-width: 32rem;
+/* Keep every form control aligned and full width, including the editor. */
+.privatemail-tab .privatemail-form .field-container {
+   width: 100%;
+}
+
+/* Minimum readable height for the rich-text/plain editor (scoped). */
+.privatemail-tab .privatemail-body .field-container textarea,
+.privatemail-tab .privatemail-body .field-container .tox-tinymce {
+   min-height: 250px;
+}
+
+/* History: let the recipients column use the available width. */
+.privatemail-tab .privatemail-audit .privatemail-recipients {
    overflow-wrap: anywhere;
 }
 
